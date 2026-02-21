@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C5CFC"/>
+      <stop offset="100%" stop-color="#6B3FA0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0.3" y2="0.6">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#shine)"/>
+
+  <!-- Git branch line (bottom node to top-right node via middle node) -->
+  <line x1="170" y1="380" x2="200" y2="230" stroke="white" stroke-width="28" stroke-linecap="round"/>
+  <line x1="200" y1="230" x2="260" y2="140" stroke="white" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Branch fork line (from middle node going right) -->
+  <line x1="200" y1="230" x2="300" y2="200" stroke="white" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Nodes (circles) -->
+  <!-- Bottom node -->
+  <circle cx="170" cy="380" r="24" fill="white"/>
+  <circle cx="170" cy="380" r="11" fill="#7C5CFC"/>
+
+  <!-- Middle node -->
+  <circle cx="200" cy="230" r="24" fill="white"/>
+  <circle cx="200" cy="230" r="11" fill="#7C5CFC"/>
+
+  <!-- Top node -->
+  <circle cx="260" cy="140" r="20" fill="white"/>
+  <circle cx="260" cy="140" r="9" fill="#7C5CFC"/>
+
+  <!-- Branch end node -->
+  <circle cx="300" cy="200" r="20" fill="white"/>
+  <circle cx="300" cy="200" r="9" fill="#7C5CFC"/>
+
+  <!-- Plus symbol -->
+  <line x1="370" y1="340" x2="370" y2="400" stroke="white" stroke-width="26" stroke-linecap="round"/>
+  <line x1="340" y1="370" x2="400" y2="370" stroke="white" stroke-width="26" stroke-linecap="round"/>
+</svg>
