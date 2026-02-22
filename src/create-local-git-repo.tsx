@@ -1,6 +1,7 @@
 import { Action, ActionPanel, Form, Toast, open, showToast } from "@raycast/api";
 import { useEffect, useState } from "react";
 import { join } from "node:path";
+import { exec } from "./utils/exec";
 import { getGhqRoot, listHostnames, listOrgs } from "./utils/ghq";
 import { initRepo } from "./utils/git";
 import { PREFERRED_HOSTNAMES, PREFERRED_ORGS } from "./config";
@@ -39,9 +40,9 @@ function validateRepoName(value: string | undefined): string | undefined {
 // Open helpers
 // ─────────────────────────────────────────────
 
-const EDITOR_APPS: Record<string, string> = {
-  cursor: "Cursor",
-  vscode: "Visual Studio Code",
+const EDITOR_COMMANDS: Record<string, string> = {
+  cursor: "cursor",
+  vscode: "code",
 };
 
 async function openAfterCreate(repoDir: string, action: OpenAfter) {
@@ -52,14 +53,14 @@ async function openAfterCreate(repoDir: string, action: OpenAfter) {
     return;
   }
 
-  const appName = EDITOR_APPS[action];
-  if (appName) {
+  const cli = EDITOR_COMMANDS[action];
+  if (cli) {
     try {
-      await open(repoDir, appName);
+      exec(`${cli} "${repoDir}"`);
     } catch {
       await showToast({
         style: Toast.Style.Failure,
-        title: `${appName} not found`,
+        title: `"${cli}" command not found`,
         message: "Opening in Finder instead",
       });
       await open(repoDir);
